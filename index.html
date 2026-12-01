@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4338ca">
+  <title>GPA Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="logo" aria-hidden="true">🎓</div>
+    <h1>GPA Calculator</h1>
+    <p>Flexible • Simple • Accurate</p>
+  </header>
+
+  <main class="wrap">
+    <!-- Course cards are added here by script.js -->
+    <div id="course-list"></div>
+
+    <p id="max-note" class="max-note" hidden>🎓 Maximum 8 courses reached</p>
+
+    <div class="actions">
+      <button id="add-btn" class="btn btn-add" type="button">＋ Add Course</button>
+      <button id="calc-btn" class="btn btn-calc" type="button">Calculate My GPA 🚀</button>
+      <button id="reset-btn" class="btn-link" type="button">↻ Reset</button>
+    </div>
+
+    <!-- ===== RESULT ===== -->
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="gpa-card">
+        <p class="gpa-label">🎓 YOUR GPA</p>
+        <div class="gpa-value"><span id="gpa-number">0.00</span><span class="gpa-out">/ 4.00</span></div>
+        <p id="gpa-message" class="gpa-message"></p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong id="stat-courses">0</strong><span>Courses</span></div>
+        <div class="stat"><strong id="stat-credits">0</strong><span>Credit Hours</span></div>
+        <div class="stat"><strong id="stat-quality">0.00</strong><span>Quality Points</span></div>
+      </div>
+
+      <div class="breakdown">
+        <h2>Calculation Breakdown</h2>
+        <ul id="breakdown-list"></ul>
+      </div>
+
+      <button id="again-btn" class="btn btn-again" type="button">↻ Calculate Again</button>
+    </section>
+  </main>
+
+  <!-- Blueprint for one course card (copied by script.js) -->
+  <template id="course-template">
+    <article class="course">
+      <div class="course-head">
+        <h2>Course <span class="course-num">1</span></h2>
+        <button type="button" class="remove-btn" aria-label="Remove this course">✕ Remove</button>
+      </div>
+
+      <label class="field">
+        <span>Course Name</span>
+        <input type="text" class="f-name" maxlength="40" placeholder="Enter course name" autocomplete="off">
+        <small class="err err-name"></small>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Credit Hour</span>
+          <select class="f-credit"></select>
+          <small class="err err-credit"></small>
+        </label>
+        <label class="field">
+          <span>Grade</span>
+          <select class="f-grade"></select>
+          <small class="err err-grade"></small>
+        </label>
+      </div>
+
+      <!-- Read-only values: the user can never type here -->
+      <div class="auto-row">
+        <div class="auto"><span>Grade Point</span><strong class="v-gp">🔒 —</strong></div>
+        <div class="auto"><span>Quality Point</span><strong class="v-qp">—</strong></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
